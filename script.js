@@ -1,17 +1,3 @@
-// ===== DATA =====
-// Everything is stored in one list of classes. Each class has tabs
-// (Syllabus, Links, Notes, ...) and each tab has its own list of entries:
-//
-// [
-//   { name: "Biology", tabs: [
-//       { name: "Notes", entries: [ { title, body, date }, ... ] },
-//       ...
-//   ]},
-// ]
-//
-// It's saved in the browser's localStorage so it's still there
-// after you close the page.
-
 let classes = JSON.parse(localStorage.getItem("notesApp")) || [];
 
 // What is open right now
@@ -34,14 +20,13 @@ const notesBox = document.getElementById("entry-body");
 const doneButton = document.getElementById("done");
 const deleteButton = document.getElementById("delete-entry");
 
-// ===== ADD A CLASS (the "+" buttons on the sides) =====
+// ===== the "+" buttons on the sides =====
 function addClass(atStart) {
   const name = prompt("Name of the class:");
   if (!name || name.trim() === "") return;
 
   const newClass = {
     name: name.trim(),
-    // Every new class starts with these three tabs
     tabs: [
       { name: "Syllabus", entries: [] },
       { name: "Links", entries: [] },
@@ -59,7 +44,6 @@ function addClass(atStart) {
 document.getElementById("add-class-left").addEventListener("click", () => addClass(true));
 document.getElementById("add-class-right").addEventListener("click", () => addClass(false));
 
-// ===== SHOW THE CLASS TABS IN THE TOP BAR =====
 function showClassTabs() {
   classTabs.innerHTML = "";
 
@@ -68,7 +52,7 @@ function showClassTabs() {
     tab.className = "class-tab";
     if (cls === currentClass) tab.classList.add("selected");
 
-    // The tab button itself, e.g. "Biology ▾"
+
     const button = document.createElement("button");
     button.textContent = cls.name + " ▾";
     // Clicking opens/closes the dropdown (useful on phones, where there's no hover)
@@ -92,7 +76,6 @@ function showClassTabs() {
       box.appendChild(link);
     });
 
-    // "+" inside the dropdown adds a new tab to this class
     const addTab = document.createElement("button");
     addTab.className = "add-section";
     addTab.textContent = "+";
@@ -108,7 +91,7 @@ function showClassTabs() {
     });
     box.appendChild(addTab);
 
-    // Small link to delete the whole class
+    // delete the whole class
     const remove = document.createElement("button");
     remove.className = "remove-class";
     remove.textContent = "Delete class";
@@ -136,10 +119,10 @@ function closeDropdowns() {
   document.querySelectorAll(".class-tab.open").forEach((t) => t.classList.remove("open"));
 }
 
-// Clicking anywhere else on the page closes an open dropdown
+
 document.addEventListener("click", closeDropdowns);
 
-// ===== OPEN A TAB, e.g. Biology → Notes =====
+
 function openTab(cls, tab) {
   currentClass = cls;
   currentTab = tab;
@@ -149,7 +132,7 @@ function openTab(cls, tab) {
   showPage();
 }
 
-// ===== SHOW THE PAGE FOR THE OPEN TAB =====
+
 function showPage() {
   if (currentTab === null) {
     welcome.hidden = false;
@@ -161,7 +144,7 @@ function showPage() {
   page.hidden = false;
   pageTitle.textContent = currentClass.name + " " + currentTab.name;
 
-  // Fill the list on the left: "Title | Jan 28"
+
   entriesList.innerHTML = "";
   currentTab.entries.forEach((entry) => {
     const li = document.createElement("li");
@@ -175,7 +158,7 @@ function showPage() {
     date.className = "entry-date";
     date.textContent = entry.date;
 
-    // Clicking a note opens it in the boxes so you can read or edit it
+
     li.addEventListener("click", () => {
       currentEntry = entry;
       titleBox.value = entry.title;
@@ -189,7 +172,6 @@ function showPage() {
   });
 }
 
-// ===== START A NEW, EMPTY NOTE (the "+" under the list) =====
 function startNewEntry() {
   currentEntry = null;
   titleBox.value = "";
@@ -203,7 +185,6 @@ document.getElementById("new-entry").addEventListener("click", () => {
   showPage();
 });
 
-// ===== "DONE": save the note and add it to the list on the left =====
 doneButton.addEventListener("click", () => {
   const title = titleBox.value.trim();
   const body = notesBox.value.trim();
@@ -216,10 +197,10 @@ doneButton.addEventListener("click", () => {
   const date = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
   if (currentEntry === null) {
-    // A brand new note: add it to the list
+
     currentTab.entries.push({ title, body, date });
   } else {
-    // An existing note: update it
+
     currentEntry.title = title;
     currentEntry.body = body;
   }
@@ -229,7 +210,6 @@ doneButton.addEventListener("click", () => {
   showPage();
 });
 
-// ===== DELETE THE NOTE THAT'S OPEN =====
 deleteButton.addEventListener("click", () => {
   if (!confirm("Delete this note?")) return;
   currentTab.entries = currentTab.entries.filter((e) => e !== currentEntry);
@@ -238,6 +218,6 @@ deleteButton.addEventListener("click", () => {
   showPage();
 });
 
-// ===== START =====
+
 showClassTabs();
 showPage();
