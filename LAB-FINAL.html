@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOP BAR: stays fixed at the top when you scroll -->
+  <header class="top-bar">
+    <h1 class="logo">NOTES</h1>
+
+    <nav class="tab-row">
+      <!-- "+" on the left adds a class tab at the start -->
+      <button id="add-class-left" class="plus" title="Add a class">+</button>
+
+      <!-- The class tabs are created by script.js -->
+      <div id="class-tabs" class="class-tabs"></div>
+
+      <!-- "+" on the right adds a class tab at the end -->
+      <button id="add-class-right" class="plus" title="Add a class">+</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Shown when nothing is picked yet -->
+    <div id="welcome" class="welcome">
+      <p>Click <b>+</b> to add a class, then hover over it and pick a tab like <b>Notes</b>.</p>
+    </div>
+
+    <!-- The page for one tab, e.g. "Biology Notes" -->
+    <section id="page" hidden>
+      <h2 id="page-title" class="page-title"></h2>
+
+      <div class="page-layout">
+        <!-- LEFT: list of everything written in this tab -->
+        <aside class="entry-list">
+          <ul id="entries"></ul>
+          <button id="new-entry" class="new-entry" title="Start a new note">+</button>
+        </aside>
+
+        <!-- RIGHT: the title box and the notes box -->
+        <div class="editor">
+          <input id="entry-title" class="title-box" type="text" placeholder="Title here">
+          <textarea id="entry-body" class="notes-box" placeholder="Notes here"></textarea>
+
+          <div class="editor-buttons">
+            <button id="delete-entry" class="delete" hidden>Delete</button>
+            <button id="done" class="done">Done</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
