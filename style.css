@@ -33,9 +33,9 @@ input, textarea {
   background: white;
 }
 
-/* ---------- Top bar (fixed at the top) ---------- */
+/* ---------- Top bar ---------- */
 .top-bar {
-  position: sticky;   /* stays at the top while you scroll */
+  position: sticky;  
   top: 0;
   z-index: 10;
   background: #fbfaf7;
@@ -71,9 +71,9 @@ input, textarea {
   flex-wrap: wrap;
 }
 
-/* One class tab, like "Biology v" */
+/* One class tab */
 .class-tab {
-  position: relative; /* so the dropdown sits right under it */
+  position: relative; 
 }
 
 .class-tab > button {
@@ -87,18 +87,16 @@ input, textarea {
   color: white;
 }
 
-/* ---------- Dropdown under a class tab ---------- */
 .dropdown {
   display: none;
   position: absolute;
   top: 100%;
   left: 50%;
   transform: translateX(-50%);
-  padding-top: 12px; /* space for the little arrow, keeps hover working */
+  padding-top: 12px; 
   z-index: 20;
 }
 
-/* Show the dropdown on hover, or when clicked (class "open") */
 .class-tab:hover .dropdown,
 .class-tab.open .dropdown {
   display: block;
